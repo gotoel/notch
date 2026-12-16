@@ -19,6 +19,18 @@
         notchd = final.callPackage ./nix/package.nix { };
         notch = notchd;
       };
+      # nix run .#media: the README's GIFs, made again from this checkout (into ./docs).
+      apps = forAll (pkgs: {
+        media = {
+          type = "app";
+          program = nixpkgs.lib.getExe (
+            pkgs.callPackage ./nix/media.nix {
+              notchd = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            }
+          );
+          meta.description = "Records the README's GIFs into docs/";
+        };
+      });
       nixosModules.default = ./nix/nixos.nix;
       homeManagerModules.default = ./nix/home-manager.nix;
       formatter = forAll (pkgs: pkgs.nixfmt);

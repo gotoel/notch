@@ -11,12 +11,14 @@
 Hidden behind your windows until you hover. Opens to show:
 
 - the song playing, from any music app or music site, with controls
-- weather, CPU and GPU temperatures
+- weather, CPU and GPU temperatures, memory
 - batteries of your wireless devices
 
 ## Customize
 
 <div align="center"><img src="docs/showcase.gif" width="560" alt="The closed notch changing style, colour, size and what it shows"></div>
+
+Six styles, any colour or the album's, three sizes, and your pick of what the closed and open notch show. Want another? Hold the clone button on the open notch: the new one has its own look, and you can drag it to another monitor.
 
 ## Install
 
@@ -46,6 +48,8 @@ It starts with your desktop from your next login (`systemctl --user start notchd
 - Follows whatever music is playing; skips videos.
 - Wrong guess? **Customize → Sources**: Block, Auto or Allow per app, or per site in a browser.
 - Several playing? Click a bubble beside the song to pick one.
+
+<div align="center"><img src="docs/sources.gif" width="460" alt="The Sources tab: Spotify blocked, then set back to Auto"></div>
 
 ## Weather
 
@@ -119,6 +123,16 @@ notchd ipc call notch follow mpv               # follow this one now; follow "" 
 
 </details>
 
+<details><summary>Making the GIFs</summary>
+
+```sh
+nix run .#media                   # every GIF in docs/, from this checkout
+nix run .#media -- hero sources   # only some
+```
+
+They are recorded on a hidden desktop with made-up songs, weather, temperatures and batteries, so they come out the same on any machine and show nothing of yours. The scenes are in [docs/demo/record.sh](docs/demo/record.sh).
+
+</details>
 <details><summary>Renamed from notch</summary>
 
 This project was called **notch** until 2026-12-15. Setups from before then keep working as they are: `github:gotoel/notch` leads here, `programs.notch` is the same as `programs.notchd`, and the `notch` command and `notch.service` are other names for `notchd`. Your choices move from `~/.local/state/notch` to `~/.local/state/notchd` the first time it starts, and `~/.config/notch/env` is still read. On Arch, the next `makepkg -si` replaces `notch-git` with `notchd-git` (say yes when pacman asks to remove `notch-git`).

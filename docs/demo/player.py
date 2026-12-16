@@ -26,7 +26,8 @@ class Root(ServiceInterface):
 
     @dbus_property(access=PropertyAccess.READ)
     def Identity(self) -> "s":
-        return "Demo"
+        # What the player calls itself, as the Sources tab lists it.
+        return {"spotify": "Spotify", "mpv": "mpv"}.get(NAME, "Firefox" if NAME.startswith("firefox") else NAME)
 
     @dbus_property(access=PropertyAccess.READ)
     def CanRaise(self) -> "b":
@@ -71,6 +72,8 @@ class Player(ServiceInterface):
             "mpris:artUrl": Variant("s", f"file://{COVERS}/cover{self.song + 1}.png"),
             "xesam:title": Variant("s", title),
             "xesam:artist": Variant("as", [artist]),
+            # A video plays on a site, as in a browser: the Sources tab lists it under that site.
+            **({"xesam:url": Variant("s", "https://www.youtube.com/watch?v=demo")} if VIDEO else {}),
         }}
 
     def changed(self, *names):
