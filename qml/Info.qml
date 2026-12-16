@@ -710,7 +710,8 @@ Singleton {
     function weatherAgain(minutes) { weatherDue = Date.now() + minutes * 60000; }
     Process {
         id: weatherRun
-        command: ["notch-weather"]
+        // NOTCH_WEATHER: another command for it, such as the demo's fixed weather (docs/demo).
+        command: (Quickshell.env("NOTCH_WEATHER") || "notch-weather").split(" ")
         environment: ({ NOTCH_UNITS: info.units })
         running: true
         // The answer sets the next time when there is one, the exit code when it failed.
@@ -766,7 +767,8 @@ Singleton {
     property bool open: false // any notch is open; set by shell.qml
     property var load: ["-", "-", "-", "-", "-"] // CPU %, CPU °C, memory %, GPU %, GPU °C
     Process {
-        command: ["notch-stats"]
+        // NOTCH_STATS: another command for it, such as the demo's made-up numbers (docs/demo).
+        command: (Quickshell.env("NOTCH_STATS") || "notch-stats").split(" ")
         running: info.open || info.wants("cpu") || info.wants("gpu") || info.load[0] === "-" // once at the start, so opening has numbers
         stdout: SplitParser { onRead: line => info.load = line.trim().split(/\s+/) }
     }
