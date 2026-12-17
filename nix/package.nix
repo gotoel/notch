@@ -12,10 +12,13 @@
   gawk,
   jq,
   systemd,
+  # The flake passes 0.1.0-unstable-YYYY-MM-DD, from its commit's date, so every change is a new
+  # version (updaters list a package only when its version changes). Built without the flake: 0.1.0.
+  version ? "0.1.0",
 }:
 let
-  version = "0.1.0";
-  qml = runCommand "notchd-qml-${version}" { } ''
+  # No version in its name, or it would be listed as a second package beside notchd.
+  qml = runCommand "notchd-qml" { } ''
     mkdir $out
     cp ${../qml}/*.qml $out/
     cp "$(find ${material-symbols}/share/fonts -name 'MaterialSymbolsRounded*.ttf' | head -1)" $out/icons.ttf
