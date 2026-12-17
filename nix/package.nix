@@ -12,7 +12,7 @@
   gawk,
   jq,
   systemd,
-  # The flake passes 0.1.0-unstable-YYYY-MM-DD, from its commit's date, so every change is a new
+  # The flake passes 0.1.0-unstable-YYYY-MM-DD.HHMM, from its commit's date and time, so every change is a new
   # version (updaters list a package only when its version changes). Built without the flake: 0.1.0.
   version ? "0.1.0",
 }:

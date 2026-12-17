@@ -8,10 +8,12 @@
     let
       forAll =
         f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (s: f nixpkgs.legacyPackages.${s});
-      # 0.1.0-unstable-YYYY-MM-DD, by the date of the commit it is built from: a new version for
-      # every change, so updaters that compare versions see it.
+      # 0.1.0-unstable-YYYY-MM-DD.HHMM, by the date and time (UTC) of the commit it is built from:
+      # a new version for every change, even several in a day, so updaters that compare versions
+      # see it.
       date = self.lastModifiedDate or "19700101000000";
-      version = "0.1.0-unstable-${builtins.substring 0 4 date}-${builtins.substring 4 2 date}-${builtins.substring 6 2 date}";
+      part = start: length: builtins.substring start length date;
+      version = "0.1.0-unstable-${part 0 4}-${part 4 2}-${part 6 2}.${part 8 4}";
       # The modules' default package, with that version: still built with the user's nixpkgs.
       withVersion =
         module:
