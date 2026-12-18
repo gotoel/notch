@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "demoshot": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797554025,
-        "narHash": "sha256-B2fIykpSQ5meunHZc1DKwaAHLVZIGQaqlOYty5+XaLU=",
-        "owner": "gotoel",
-        "repo": "demoshot",
-        "rev": "37e7be236b343987639c555b71375d78015bfb0c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "gotoel",
-        "repo": "demoshot",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796840808,
@@ -38,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "demoshot": "demoshot",
         "nixpkgs": "nixpkgs"
       }
     }

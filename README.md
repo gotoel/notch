@@ -129,12 +129,7 @@ notchd ipc call notch play spotify             # start it playing, opening it if
 
 <details><summary>Making the GIFs</summary>
 
-```sh
-nix run .#media                   # every GIF in docs/, from this checkout
-nix run .#media -- hero sources   # only some
-```
-
-They are recorded on a hidden desktop with made-up songs, weather, temperatures and batteries, so they come out the same on any machine and show nothing of yours. The demoscript is [docs/demo/scenes.sh](docs/demo/scenes.sh).
+They are recorded with [demoshot](https://github.com/gotoel/demoshot) on a hidden desktop with made-up songs, weather, temperatures and batteries, so they come out the same on any machine and show nothing of yours. How to record them again: [docs/demo/README.md](docs/demo/README.md).
 
 </details>
 <details><summary>Renamed from notch</summary>

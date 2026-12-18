@@ -1,9 +1,11 @@
-# The README's GIFs, recorded with demoshot (github.com/gotoel/demoshot) on a hidden desktop with
-# made-up music, weather, temperatures and batteries, and the notch from this checkout.
+# The README's GIFs, as a demoscript for demoshot (github.com/gotoel/demoshot): recorded on a
+# hidden desktop with made-up music, weather, temperatures and batteries. From the repository's
+# top folder, with NOTCHD set to a notchd build (see README.md here):
 #
-#   nix run .#media                    # from the repository's top folder; GIFs land in docs/
-#   nix run .#media -- hero sources    # only these scenes
-#   nix run .#media -- --check         # contact sheets only, in ~/.cache/demoshot/last
+#   nix run github:gotoel/demoshot/v0.1.1 -- --out docs docs/demo/scenes.sh                # all
+#   nix run github:gotoel/demoshot/v0.1.1 -- --out docs docs/demo/scenes.sh hero sources   # some
+#   nix run github:gotoel/demoshot/v0.1.1 -- --check docs/demo/scenes.sh                   # sheets only
+: "${NOTCHD:?set NOTCHD to a notchd build first: export NOTCHD=\$(nix build --no-link --print-out-paths .)}"
 fps=50
 quality=92
 
