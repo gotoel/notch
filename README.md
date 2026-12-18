@@ -134,7 +134,7 @@ nix run .#media                   # every GIF in docs/, from this checkout
 nix run .#media -- hero sources   # only some
 ```
 
-They are recorded on a hidden desktop with made-up songs, weather, temperatures and batteries, so they come out the same on any machine and show nothing of yours. The scenes are in [docs/demo/record.sh](docs/demo/record.sh).
+They are recorded on a hidden desktop with made-up songs, weather, temperatures and batteries, so they come out the same on any machine and show nothing of yours. The demoscript is [docs/demo/scenes.sh](docs/demo/scenes.sh).
 
 </details>
 <details><summary>Renamed from notch</summary>
